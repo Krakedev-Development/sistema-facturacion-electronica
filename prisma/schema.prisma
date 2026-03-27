@@ -1,0 +1,649 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model City {
+  id_city    String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name       String     @unique
+  is_active  Boolean    @default(true)
+  created_at DateTime   @default(now())
+  updated_at DateTime   @default(now()) @updatedAt
+  companies  Company[]
+  customers  Customer[]
+
+  @@index([name])
+  @@index([is_active])
+  @@map("cities")
+}
+
+model Role {
+  id_role     String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String   @unique
+  code_role   String   @unique
+  description String?
+  is_active   Boolean  @default(true)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  users       User[]
+
+  @@index([name])
+  @@index([code_role])
+  @@index([is_active])
+  @@map("roles")
+}
+
+model Environment {
+  id_environment String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code           String    @unique
+  name           String    @unique
+  description    String?
+  is_active      Boolean   @default(true)
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @updatedAt
+  companies      Company[]
+
+  @@index([code])
+  @@index([name])
+  @@index([is_active])
+  @@map("environments")
+}
+
+model IdentificationType {
+  id_identification_type String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                   String     @unique
+  name                   String     @unique
+  description            String?
+  is_active              Boolean    @default(true)
+  created_at             DateTime   @default(now())
+  updated_at             DateTime   @updatedAt
+  companies              Company[]
+  customers              Customer[]
+
+  @@index([code])
+  @@index([name])
+  @@index([is_active])
+  @@map("identification_types")
+}
+
+model Company {
+  id_company             String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ruc                    String              @unique
+  business_name          String
+  commercial_name        String
+  legal_representative   String
+  matrix_address         String
+  city_id                String              @db.Uuid
+  phone_number           String?
+  email                  String?
+  website                String?
+  is_active              Boolean             @default(true)
+  created_at             DateTime            @default(now())
+  updated_at             DateTime            @updatedAt
+  environment_id         String?             @db.Uuid
+  identification_type_id String?             @db.Uuid
+  required_accounting    Boolean             @default(false)
+  certificates           Certificate[]
+  city                   City                @relation(fields: [city_id], references: [id_city])
+  environment            Environment?        @relation(fields: [environment_id], references: [id_environment])
+  identification_type    IdentificationType? @relation(fields: [identification_type_id], references: [id_identification_type])
+  customers              Customer[]
+  establishments         Establishment[]
+  invoices               Invoice[]
+  product_categories     ProductCategory[]
+  products               Product[]
+  users                  User[]
+
+  @@index([ruc])
+  @@index([business_name])
+  @@index([is_active])
+  @@index([city_id])
+  @@index([environment_id])
+  @@index([identification_type_id])
+  @@map("companies")
+}
+
+model Establishment {
+  id_establishment     String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  company_id           String          @db.Uuid
+  establishment_number String
+  name                 String
+  address              String
+  logo_url             String?
+  regime               String          @default("RÉGIMEN GENERAL")
+  phone_number         String?
+  email                String?
+  is_active            Boolean         @default(true)
+  created_at           DateTime        @default(now())
+  updated_at           DateTime        @updatedAt
+  emission_points      EmissionPoint[]
+  company              Company         @relation(fields: [company_id], references: [id_company], onDelete: Cascade)
+
+  @@unique([company_id, establishment_number])
+  @@index([company_id])
+  @@index([establishment_number])
+  @@index([is_active])
+  @@index([regime])
+  @@index([email])
+  @@map("establishments")
+}
+
+model EmissionPoint {
+  id_emission_point String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  establishment_id  String        @db.Uuid
+  emission_number   String
+  name              String
+  current_serial    String
+  initial_serial    String
+  is_active         Boolean       @default(true)
+  created_at        DateTime      @default(now())
+  updated_at        DateTime      @updatedAt
+  establishment     Establishment @relation(fields: [establishment_id], references: [id_establishment], onDelete: Cascade)
+  invoices          Invoice[]
+
+  @@unique([establishment_id, emission_number])
+  @@index([establishment_id])
+  @@index([emission_number])
+  @@index([is_active])
+  @@map("emission_points")
+}
+
+model User {
+  id_user            String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  company_id         String?             @db.Uuid
+  role_id            String              @db.Uuid
+  full_name          String
+  email              String              @unique
+  password_hash      String
+  phone_number       String?
+  avatar_url         String?
+  is_active          Boolean             @default(true)
+  last_login         DateTime?
+  created_at         DateTime            @default(now())
+  updated_at         DateTime            @updatedAt
+  identification     String?
+  admin              Admin?
+  audit_logs         AuditLog[]
+  password_encrypted PasswordEncrypted[]
+  company            Company?            @relation(fields: [company_id], references: [id_company])
+  role               Role                @relation(fields: [role_id], references: [id_role])
+
+  @@index([company_id])
+  @@index([role_id])
+  @@index([email])
+  @@index([identification])
+  @@index([is_active])
+  @@map("users")
+}
+
+model Admin {
+  id_admin       String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id        String   @unique @db.Uuid
+  full_name      String
+  email          String
+  identification String?
+  created_at     DateTime @default(now())
+  user           User     @relation(fields: [user_id], references: [id_user], onDelete: Cascade)
+
+  @@index([email])
+  @@map("admins")
+}
+
+model PasswordEncrypted {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id_usuario String   @db.Uuid
+  refresh    String
+  revocado   Boolean  @default(false)
+  expires_at DateTime
+  created_at DateTime @default(now())
+  user       User     @relation(fields: [id_usuario], references: [id_user], onDelete: Cascade)
+
+  @@index([id_usuario])
+  @@index([revocado])
+  @@index([expires_at])
+  @@index([created_at])
+  @@map("password_encrypted")
+}
+
+model ProductCategory {
+  id_category String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  company_id  String            @db.Uuid
+  name        String
+  description String?
+  parent_id   String?           @db.Uuid
+  is_active   Boolean           @default(true)
+  created_at  DateTime          @default(now())
+  updated_at  DateTime          @updatedAt
+  company     Company           @relation(fields: [company_id], references: [id_company], onDelete: Cascade)
+  parent      ProductCategory?  @relation("CategoryHierarchy", fields: [parent_id], references: [id_category])
+  children    ProductCategory[] @relation("CategoryHierarchy")
+  products    Product[]
+
+  @@unique([company_id, name])
+  @@index([company_id])
+  @@index([name])
+  @@index([is_active])
+  @@index([parent_id])
+  @@map("product_categories")
+}
+
+model Product {
+  id_product      String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  company_id      String                @db.Uuid
+  category_id     String?               @db.Uuid
+  main_code       String
+  auxiliary_code  String?
+  name            String
+  description     String?
+  unit_measure    String?
+  current_price   Float
+  cost_price      Float                 @default(0)
+  stock_quantity  Int                   @default(0)
+  min_stock       Int                   @default(0)
+  max_stock       Int?
+  has_iva         Boolean               @default(true)
+  iva_percentage  Float                 @default(12)
+  has_ice         Boolean               @default(false)
+  ice_percentage  Float                 @default(0)
+  is_active       Boolean               @default(true)
+  created_at      DateTime              @default(now())
+  updated_at      DateTime              @updatedAt
+  invoice_details InvoiceDetail[]
+  price_history   ProductPriceHistory[]
+  product_taxes   ProductTax[]
+  category        ProductCategory?      @relation(fields: [category_id], references: [id_category])
+  company         Company               @relation(fields: [company_id], references: [id_company], onDelete: Cascade)
+
+  @@unique([company_id, main_code])
+  @@index([company_id])
+  @@index([category_id])
+  @@index([main_code])
+  @@index([name])
+  @@index([is_active])
+  @@map("products")
+}
+
+model ProductPriceHistory {
+  id_price_history String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  product_id       String   @db.Uuid
+  old_price        Float
+  new_price        Float
+  old_cost         Float
+  new_cost         Float
+  reason           String?
+  effective_date   DateTime @default(now())
+  created_at       DateTime @default(now())
+  product          Product  @relation(fields: [product_id], references: [id_product], onDelete: Cascade)
+
+  @@index([product_id])
+  @@index([effective_date])
+  @@map("product_price_history")
+}
+
+model TaxType {
+  id_tax_type String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code        String    @unique
+  name        String    @unique
+  description String?
+  is_active   Boolean   @default(true)
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+  tax_rates   TaxRate[]
+
+  @@index([code])
+  @@index([name])
+  @@index([is_active])
+  @@map("tax_types")
+}
+
+model TaxRate {
+  id_tax_rate     String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tax_type_id     String       @db.Uuid
+  code_percentage String
+  calc_mode       String
+  percent_value   Float?
+  specific_value  Float?
+  description     String?
+  valid_from      DateTime     @default(now())
+  valid_to        DateTime?
+  is_active       Boolean      @default(true)
+  created_at      DateTime     @default(now())
+  updated_at      DateTime     @updatedAt
+  product_taxes   ProductTax[]
+  tax_type        TaxType      @relation(fields: [tax_type_id], references: [id_tax_type])
+
+  @@unique([tax_type_id, code_percentage])
+  @@index([tax_type_id])
+  @@index([code_percentage])
+  @@index([is_active])
+  @@index([valid_from])
+  @@index([valid_to])
+  @@map("tax_rates")
+}
+
+model ProductTax {
+  id_product_tax    String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  product_id        String   @db.Uuid
+  tax_rate_id       String   @db.Uuid
+  override_mode     String?
+  override_percent  Float?
+  override_specific Float?
+  is_default        Boolean  @default(true)
+  sort_order        Int      @default(0)
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+  product           Product  @relation(fields: [product_id], references: [id_product], onDelete: Cascade)
+  tax_rate          TaxRate  @relation(fields: [tax_rate_id], references: [id_tax_rate])
+
+  @@unique([product_id, tax_rate_id])
+  @@index([product_id])
+  @@index([tax_rate_id])
+  @@index([is_default])
+  @@index([sort_order])
+  @@map("product_taxes")
+}
+
+model DocumentType {
+  id_document_type String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code             String    @unique
+  name             String    @unique
+  description      String?
+  is_active        Boolean   @default(true)
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @updatedAt
+  invoices         Invoice[]
+
+  @@index([code])
+  @@index([name])
+  @@index([is_active])
+  @@map("document_types")
+}
+
+model TaxPayerType {
+  id_tax_payer_type String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code              String     @unique
+  name              String     @unique
+  description       String?
+  is_active         Boolean    @default(true)
+  created_at        DateTime   @default(now())
+  updated_at        DateTime   @updatedAt
+  customers         Customer[]
+
+  @@index([code])
+  @@index([name])
+  @@index([is_active])
+  @@map("tax_payer_types")
+}
+
+model Customer {
+  id_customer            String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  company_id             String              @db.Uuid
+  identification         String
+  business_name          String
+  commercial_name        String?
+  email                  String?
+  phone_number           String?
+  mobile_number          String?
+  address                String?
+  city_id                String?             @db.Uuid
+  is_special_contributor Boolean             @default(false)
+  is_active              Boolean             @default(true)
+  created_at             DateTime            @default(now())
+  updated_at             DateTime            @updatedAt
+  tax_payer_type_id      String?             @db.Uuid
+  identification_type_id String?             @db.Uuid
+  city                   City?               @relation(fields: [city_id], references: [id_city])
+  company                Company             @relation(fields: [company_id], references: [id_company], onDelete: Cascade)
+  identification_type    IdentificationType? @relation(fields: [identification_type_id], references: [id_identification_type])
+  tax_payer_type         TaxPayerType?       @relation(fields: [tax_payer_type_id], references: [id_tax_payer_type])
+  invoices               Invoice[]
+
+  @@unique([company_id, identification])
+  @@index([company_id])
+  @@index([identification])
+  @@index([business_name])
+  @@index([email])
+  @@index([is_active])
+  @@index([tax_payer_type_id])
+  @@index([identification_type_id])
+  @@map("customers")
+}
+
+model Invoice {
+  id_invoice                   String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  company_id                   String           @db.Uuid
+  emission_point_id            String           @db.Uuid
+  customer_id                  String?          @db.Uuid
+  access_key                   String           @unique
+  status                       String
+  signed_xml                   String
+  authorized_xml               String?
+  authorization_number         String?
+  authorization_date           String?
+  sequential_number            String
+  environment                  String
+  total                        Float
+  total_without_taxes          Float
+  total_with_taxes             Float
+  total_discount               Float
+  currency                     String           @default("DOLAR")
+  customer_identification_type String
+  customer_business_name       String
+  customer_identification      String
+  customer_email               String?
+  emission_date                String?
+  establishment_address        String?
+  special_contributor          String?
+  required_accounting          String?
+  foreign_trade                String?
+  customer_address             String?
+  tip                          Float            @default(0)
+  created_by                   String?
+  created_at                   DateTime         @default(now())
+  updated_at                   DateTime         @updatedAt
+  document_type_id             String?          @db.Uuid
+  invoice_number               String?
+  processing_attempts          Int              @default(0)
+  last_processing_error        String?
+  last_sent_at                 DateTime?
+  details                      InvoiceDetail[]
+  payments                     InvoicePayment[]
+  taxes                        InvoiceTax[]
+  company                      Company          @relation(fields: [company_id], references: [id_company])
+  customer                     Customer?        @relation(fields: [customer_id], references: [id_customer])
+  document_type                DocumentType?    @relation(fields: [document_type_id], references: [id_document_type])
+  emission_point               EmissionPoint    @relation(fields: [emission_point_id], references: [id_emission_point])
+
+  @@index([access_key])
+  @@index([status])
+  @@index([created_at])
+  @@index([company_id])
+  @@index([customer_id])
+  @@index([emission_point_id])
+  @@index([document_type_id])
+  @@index([invoice_number])
+  @@index([sequential_number])
+  @@index([environment])
+  @@index([emission_date])
+  @@map("invoices")
+}
+
+model InvoiceDetail {
+  id_detail         String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  invoice_id        String             @db.Uuid
+  product_id        String?            @db.Uuid
+  main_code         String
+  auxiliary_code    String?
+  description       String
+  unit_measure      String?
+  quantity          Float
+  unit_price        Float
+  discount          Float
+  total_without_tax Float
+  internal_code     String?
+  additional_code   String?
+  created_at        DateTime           @default(now())
+  updated_at        DateTime           @updatedAt
+  taxes             InvoiceDetailTax[]
+  invoice           Invoice            @relation(fields: [invoice_id], references: [id_invoice], onDelete: Cascade)
+  product           Product?           @relation(fields: [product_id], references: [id_product])
+
+  @@index([invoice_id])
+  @@index([product_id])
+  @@index([main_code])
+  @@map("invoice_details")
+}
+
+model InvoiceDetailTax {
+  id_detail_tax   String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  detail_id       String        @db.Uuid
+  tax_code        String
+  percentage_code String
+  rate            Float
+  taxable_base    Float
+  value           Float
+  created_at      DateTime      @default(now())
+  updated_at      DateTime      @updatedAt
+  detail          InvoiceDetail @relation(fields: [detail_id], references: [id_detail], onDelete: Cascade)
+
+  @@index([detail_id])
+  @@index([tax_code])
+  @@map("invoice_detail_taxes")
+}
+
+model InvoiceTax {
+  id_tax          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  invoice_id      String   @db.Uuid
+  tax_code        String
+  percentage_code String
+  rate            Float
+  taxable_base    Float
+  value           Float
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+  invoice         Invoice  @relation(fields: [invoice_id], references: [id_invoice], onDelete: Cascade)
+
+  @@index([invoice_id])
+  @@index([tax_code])
+  @@map("invoice_taxes")
+}
+
+model PaymentMethod {
+  id_payment_method String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code              String           @unique
+  name              String           @unique
+  description       String?
+  is_active         Boolean          @default(true)
+  created_at        DateTime         @default(now())
+  updated_at        DateTime         @updatedAt
+  invoice_payments  InvoicePayment[]
+
+  @@index([code])
+  @@index([name])
+  @@index([is_active])
+  @@map("payment_methods")
+}
+
+model InvoicePayment {
+  id_payment        String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  invoice_id        String        @db.Uuid
+  payment_method_id String        @db.Uuid
+  payment_type      String
+  total             Float
+  term              Int           @default(0)
+  time_unit         String        @default("days")
+  created_at        DateTime      @default(now())
+  updated_at        DateTime      @updatedAt
+  invoice           Invoice       @relation(fields: [invoice_id], references: [id_invoice], onDelete: Cascade)
+  payment_method    PaymentMethod @relation(fields: [payment_method_id], references: [id_payment_method])
+
+  @@index([invoice_id])
+  @@index([payment_method_id])
+  @@index([payment_type])
+  @@map("invoice_payments")
+}
+
+model SystemConfig {
+  id_config   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key         String   @unique
+  value       String
+  description String?
+  is_active   Boolean  @default(true)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  @@index([key])
+  @@index([is_active])
+  @@map("system_configs")
+}
+
+model Certificate {
+  id_certificate     String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  company_id         String    @db.Uuid
+  certificate_base64 String
+  password_encrypted String
+  status             String    @default("ACTIVE")
+  issuer             String?
+  subject            String?
+  serial_number      String?
+  valid_from         DateTime?
+  valid_to           DateTime?
+  description        String?
+  is_active          Boolean   @default(true)
+  created_at         DateTime  @default(now())
+  updated_at         DateTime  @updatedAt
+  company            Company   @relation(fields: [company_id], references: [id_company], onDelete: Cascade)
+
+  @@index([company_id])
+  @@index([status])
+  @@index([is_active])
+  @@index([valid_to])
+  @@map("certificates")
+}
+
+model SystemLog {
+  id_log      String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  level       String
+  message     String
+  context     String?
+  access_key  String?
+  company_id  String?  @db.Uuid
+  user_id     String?  @db.Uuid
+  ip_address  String?
+  user_agent  String?
+  stack_trace String?
+  created_at  DateTime @default(now())
+
+  @@index([level])
+  @@index([created_at])
+  @@index([access_key])
+  @@index([company_id])
+  @@index([user_id])
+  @@map("system_logs")
+}
+
+model AuditLog {
+  id_audit    String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id     String   @db.Uuid
+  action      String
+  entity_type String
+  entity_id   String?  @db.Uuid
+  old_values  String?
+  new_values  String?
+  ip_address  String?
+  user_agent  String?
+  description String?
+  created_at  DateTime @default(now())
+  user        User     @relation(fields: [user_id], references: [id_user], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([action])
+  @@index([entity_type])
+  @@index([entity_id])
+  @@index([created_at])
+  @@map("audit_logs")
+}

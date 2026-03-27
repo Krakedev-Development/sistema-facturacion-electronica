@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<factura xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="comprobante" version="1.0.0">
+  <infoTributaria>
+    <ambiente>1</ambiente>
+    <tipoEmision>1</tipoEmision>
+    <razonSocial>CHAVEZ NIETO STEFANNY ALEXANDRA</razonSocial>
+    <ruc>1719329136001</ruc>
+    <claveAcceso>030920250117193291360011001001000000048144532611</claveAcceso>
+    <codDoc>01</codDoc>
+    <estab>001</estab>
+    <ptoEmi>001</ptoEmi>
+    <secuencial>000000048</secuencial>
+    <dirMatriz>Quito</dirMatriz>
+  </infoTributaria>
+  <infoFactura>
+    <fechaEmision>03/09/2025</fechaEmision>
+    <dirEstablecimiento>DIRECCION ESTABLECIMIENTO</dirEstablecimiento>
+    <contribuyenteEspecial>000</contribuyenteEspecial>
+    <obligadoContabilidad>SI</obligadoContabilidad>
+    <comercioExterior>NO</comercioExterior>
+    <tipoIdentificacionComprador>05</tipoIdentificacionComprador>
+    <razonSocialComprador>TIPAN QUISHPE SEGUNDO LUCINDO</razonSocialComprador>
+    <identificacionComprador>1711107910</identificacionComprador>
+    <direccionComprador/>
+    <totalSinImpuestos>0.60</totalSinImpuestos>
+    <totalDescuento>0.00</totalDescuento>
+    <totalConImpuestos>
+      <totalImpuesto>
+        <codigo>2</codigo>
+        <codigoPorcentaje>2</codigoPorcentaje>
+        <baseImponible>0.60</baseImponible>
+        <valor>0.09</valor>
+      </totalImpuesto>
+    </totalConImpuestos>
+    <propina>0.00</propina>
+    <importeTotal>0.69</importeTotal>
+    <moneda>USD</moneda>
+  </infoFactura>
+  <detalles>
+    <detalle>
+      <codigoPrincipal>EV001</codigoPrincipal>
+      <codigoAuxiliar/>
+      <descripcion>ORGANIZACION DE EVENTOS</descripcion>
+      <unidadMedida>UNIDAD</unidadMedida>
+      <cantidad>1.000000</cantidad>
+      <precioUnitario>0.60</precioUnitario>
+      <descuento>0.00</descuento>
+      <precioTotalSinImpuesto>0.60</precioTotalSinImpuesto>
+      <impuestos>
+        <impuesto>
+          <codigo>2</codigo>
+          <codigoPorcentaje>2</codigoPorcentaje>
+          <tarifa>15.00</tarifa>
+          <baseImponible>0.60</baseImponible>
+          <valor>0.09</valor>
+        </impuesto>
+      </impuestos>
+    </detalle>
+  </detalles>
+<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" Id="xmldsig-e419086b-416a-48b1-9674-fee340492ad7"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference Id="xmldsig-e419086b-416a-48b1-9674-fee340492ad7-ref0" URI="#comprobante"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>q0dkRu63oE8LccefV9URw0gAX/+MF7HBAkbD7cdhei8=</ds:DigestValue></ds:Reference><ds:Reference Type="http://uri.etsi.org/01903#SignedProperties" URI="#xmldsig-e419086b-416a-48b1-9674-fee340492ad7-signedprops"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>jIedr/HzhpGLTjUKrn3omiT0VnHzchDnLtSCkOvRNQg=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue Id="xmldsig-e419086b-416a-48b1-9674-fee340492ad7-sigvalue">D40pU0QL5elQFP2c7BN6qc7skseQiMtHE7yim3hQtYUQVc4OuCJdAQcQVjzxc720fI4v75CpOez9B8zBCMzK3/bDeMAOsEAiDgYahQrlKHs6mJ/IpDgXHV9BQOFtgbIFkH7OtX7S9rtbdyzenWgx8INGu6m8Vw5jH28uvCO86AifjD3zWrg2t7AsX5Y1aeM0RmSAnN+wY+D7CrZLKd7QSMi7qo4vIcoMtFeSwDE6b2RZFWkuvExo05o+ckiFK5JiorzX4Ab+MKt1f7JQ6jad0GIzpbE7DEiHDN4OWrWIALbt2dXyXYsK0GdetEdcm+HWnHi8C3fhykXZI76Rp3jrvzGl7g==</ds:SignatureValue><ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIJMDCCBxigAwIBAgIIfKZ0nIBjWgMwDQYJKoZIhvcNAQELBQAwgbgxCzAJBgNVBAYTAkVTMUQw
+QgYDVQQHDDtCYXJjZWxvbmEgKHNlZSBjdXJyZW50IGFkZHJlc3MgYXQgd3d3LnVhbmF0YWNhLmNv
+bS9hZGRyZXNzKTEWMBQGA1UECgwNVUFOQVRBQ0EgUy5BLjEVMBMGA1UECwwMVFNQLVVBTkFUQUNB
+MRowGAYDVQQDDBFVQU5BVEFDQSBDQTIgMjAxNjEYMBYGA1UEYQwPVkFURVMtQTY2NzIxNDk5MB4X
+DTI1MDYxNzE3NDAwMFoXDTI3MDYxNzE3NDAwMFowgaQxCzAJBgNVBAYTAkVDMRUwEwYDVQQEDAxD
+SEFWRVogTklFVE8xGzAZBgNVBCoMElNURUZBTk5ZIEFMRVhBTkRSQTEZMBcGA1UEBRMQSURDRUMt
+MTcxOTMyOTEzNjEoMCYGA1UEAwwfU1RFRkFOTlkgQUxFWEFORFJBIENIQVZFWiBOSUVUTzEcMBoG
+A1UEYQwTVElORUMtMTcxOTMyOTEzNjAwMTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB
+AMNsf2IzCoLePMP2s2VExijkLYElqOJVUHzrPoUySeHQJrVSHRBBZoFK3IjQIvKxB2T5bxe4pS06
+rF/CUidKT4uln6jR9519qGxds0cn54ZXLnVn4M+xeQKscXMvvrd+/2wVPis0eRgJlxtOq9BJJ22J
+X7z1AYQ047BNTl7/bXDk7vQC3DMLTkllja/+Moy/7Tgu0QbQFpJl9ngAz/MZbRs0MABo8pqbw/90
+0wHPTOyHBt2ZJlcV1tj1ki8EzSs+eMnXzwWHt9aPSWXKXHvg6q9ooGjyn3jcFqToLmFgZ1aGL3Hz
+kUFvDUGtQVn6USNRoE/3FIdId1zf+BMI2nHXOfMCAwEAAaOCBE4wggRKMBsGCysGAQQBgvE2ZgMB
+BAwMCjE3MTkzMjkxMzYwHgYLKwYBBAGC8TZmAwsEDwwNMTcxOTMyOTEzNjAwMTCB1wYIKwYBBQUH
+AQEEgcowgccwVQYIKwYBBQUHMAKGSWh0dHA6Ly93d3cudWFuYXRhY2EuY29tL3B1YmxpYy9kb3du
+bG9hZC90c3BfY2VydGlmaWNhdGVzL3N1Ym9yZGluYXRlMS5jcnQwNgYIKwYBBQUHMAGGKmh0dHA6
+Ly9vY3NwMS51YW5hdGFjYS5jb20vcHVibGljL3BraS9vY3NwLzA2BggrBgEFBQcwAYYqaHR0cDov
+L29jc3AyLnVhbmF0YWNhLmNvbS9wdWJsaWMvcGtpL29jc3AvMB0GA1UdDgQWBBQu4aFPVdX9IA/0
+uaaw22hKquweIjAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFH1X52BzzgdGqeKjaPDhEbJ0knP9
+MIGZBgNVHSAEgZEwgY4wgYsGDCsGAQQBgvE2ZgIBATB7MDcGCCsGAQUFBwIBFitodHRwczovL3d3
+dy51YW5hdGFjYS5jb20vcHVibGljL3BraS9kcGMtZWMvMEAGCCsGAQUFBwICMDQMMkNFUlRJRklD
+QURPIERFIFBFUlNPTkEgTkFUVVJBTCBPIEZJU0lDQSBFTiBBUkNISVZPMIGPBgNVHR8EgYcwgYQw
+QKA+oDyGOmh0dHA6Ly9jcmwxLnVhbmF0YWNhLmNvbS9wdWJsaWMvcGtpL2NybC9DQTJzdWJvcmRp
+bmFkYS5jcmwwQKA+oDyGOmh0dHA6Ly9jcmwyLnVhbmF0YWNhLmNvbS9wdWJsaWMvcGtpL2NybC9D
+QTJzdWJvcmRpbmFkYS5jcmwwDgYDVR0PAQH/BAQDAgXgMB0GA1UdJQQWMBQGCCsGAQUFBwMCBggr
+BgEFBQcDBDCCAYQGA1UdEQSCAXswggF3gRRzdGVmeXdvcmtzQGdtYWlsLmNvbaAbBgsrBgEEAYLx
+NmYDAaAMDAoxNzE5MzI5MTM2oCMGCysGAQQBgvE2ZgMCoBQMElNURUZBTk5ZIEFMRVhBTkRSQaAX
+BgsrBgEEAYLxNmYDA6AIDAZDSEFWRVqgFgYLKwYBBAGC8TZmAwSgBwwFTklFVE+gOQYLKwYBBAGC
+8TZmAwegKgwoQVZFTklEQSBNQUxET05BRE8gTEMtMTFFIFkgQ0VTQVIgQ0FSUklPTqAfBgsrBgEE
+AYLxNmYDCKAQDA4wMDU5Mzk4MzM3MTI2OaAWBgsrBgEEAYLxNmYDCaAHDAVRVUlUT6AeBgsrBgEE
+AYLxNmYDC6APDA0xNzE5MzI5MTM2MDAxoBMGCysGAQQBgvE2ZgMMoAQMAkVDoCkGCysGAQQBgvE2
+ZgMyoBoMGFBFUlNPTkEgTkFUVVJBTCBPIEZJU0lDQaAYBgsrBgEEAYLxNmYDM6AJDAdBUkNISVZP
+MA0GCSqGSIb3DQEBCwUAA4ICAQCSESQMS8PXVeUNhyD12ci3mnJGRmYfBo46rX65fK4O9wKrCWVz
+QWVtaOxK+PKSkNdq8Gyvp+P3XQFc3jBf7ect0ywREc7oGTyPeixoxzmKbtwf7GwCEPV/lfy7JZ1Z
+HIk5XS24hKg/CxkkKexmg8X2x/OrsX1/5UcJm8gRZ9Q1tgXHT7/2/g19H9QOt0nTArZVkoSAN7e6
+0WfzXI/4PL9VXy8n46+oyFkQsMZVpZHWX2LJTUl6ny71LH4Inwj0ZHl0KH1GkTOVCdS8IHDYOFS7
+AWpBe47mq9VFuGGe9E9N3fJ/YCGj4m0E1cKohL49y9kbgmRFN/GpJ/sqIHfWDLT2XyOEDm7feoxN
+IeG54+g2DrGT8PGuaPQkzYHn3JTe0uwn0/du2+loc4hNX250JecDyfj+AZxM8PQFYJhEGSrkoyev
+EzkgsaM0VsOBydIiHrAxuJMtqrsgJRUNZazhgZ1JHVvyXDk4/qOxkfxbgtIn8jXqvVItMojXHFJH
+FfBTh9N3BdKNmdK4hrItG1I31FjK326bKWuOvWdBh1dyaavdf4ztoar89FngyOhifdL0H8OzHnbO
+/RDuJXJw7/qq0veNGYSaNH/GlA7QmJhEG/ivklvJtLThIDQ5hKc/RoO4lBpN1o9mk9pIbBXVpDMq
+14age1rN4x73emcLCbgdrrlMZw==</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Target="#xmldsig-e419086b-416a-48b1-9674-fee340492ad7"><xades:SignedProperties Id="xmldsig-e419086b-416a-48b1-9674-fee340492ad7-signedprops"><xades:SignedSignatureProperties><xades:SigningTime>2025-09-03T17:14:10.999-05:00</xades:SigningTime><xades:SigningCertificate><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>xY5h71HO0yO6gSOJQziBmXBnk/h5osSV2PfPV+Ary9g=</ds:DigestValue></xades:CertDigest><xades:IssuerSerial><ds:X509IssuerName>UANATACA CA2 2016</ds:X509IssuerName><ds:X509SerialNumber>8981994722354747907</ds:X509SerialNumber></xades:IssuerSerial></xades:Cert></xades:SigningCertificate></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#xmldsig-e419086b-416a-48b1-9674-fee340492ad7-ref0"><xades:Description>FIRMA DIGITAL SRI</xades:Description><xades:MimeType>text/xml</xades:MimeType><xades:Encoding>UTF-8</xades:Encoding></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></factura>

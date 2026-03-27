@@ -1,0 +1,17 @@
+node_modules
+dist
+.env
+config.env
+*.log
+temp
+.git
+.cursor
+.vscode
+coverage
+*.pdf
+*.xml
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+

@@ -1,0 +1,68 @@
+<factura id="comprobante" version="1.1.0">
+<infoTributaria>
+<ambiente>1</ambiente>
+<tipoEmision>1</tipoEmision>
+<razonSocial>CHAVEZ NIETO STEFANNY ALEXANDRA</razonSocial>
+<nombreComercial>SERVICIOS DE VENTA Y COMERCIALIZACION</nombreComercial>
+<ruc>1719329136001</ruc>
+<claveAcceso>1010202501171932913600110010010000000058499584919</claveAcceso>
+<codDoc>01</codDoc>
+<estab>001</estab>
+<ptoEmi>001</ptoEmi>
+<secuencial>000000005</secuencial>
+<dirMatriz>Quito</dirMatriz>
+</infoTributaria>
+<infoFactura>
+<fechaEmision>10/10/2025</fechaEmision>
+<dirEstablecimiento>Quito</dirEstablecimiento>
+<obligadoContabilidad>NO</obligadoContabilidad>
+<tipoIdentificacionComprador>05</tipoIdentificacionComprador>
+<razonSocialComprador>TIPAN MUQUIS JOSUE ALEJANDRO</razonSocialComprador>
+<identificacionComprador>1754772778</identificacionComprador>
+<direccionComprador>Quintana</direccionComprador>
+<totalSinImpuestos>0.60</totalSinImpuestos>
+<totalDescuento>0.00</totalDescuento>
+<totalConImpuestos>
+<totalImpuesto>
+<codigo>2</codigo>
+<codigoPorcentaje>4</codigoPorcentaje>
+<baseImponible>0.60</baseImponible>
+<valor>0.09</valor>
+</totalImpuesto>
+</totalConImpuestos>
+<propina>0.00</propina>
+<importeTotal>0.69</importeTotal>
+<moneda>DOLAR</moneda>
+<pagos>
+<pago>
+<formaPago>01</formaPago>
+<total>0.69</total>
+<plazo>0</plazo>
+<unidadTiempo>dias</unidadTiempo>
+</pago>
+</pagos>
+</infoFactura>
+<detalles>
+<detalle>
+<codigoPrincipal>EV001</codigoPrincipal>
+<descripcion>ORGANIZACION DE EVENTOS</descripcion>
+<unidadMedida>UNIDAD</unidadMedida>
+<cantidad>1.000000</cantidad>
+<precioUnitario>0.600000</precioUnitario>
+<descuento>0.00</descuento>
+<precioTotalSinImpuesto>0.60</precioTotalSinImpuesto>
+<impuestos>
+<impuesto>
+<codigo>2</codigo>
+<codigoPorcentaje>4</codigoPorcentaje>
+<tarifa>15.00</tarifa>
+<baseImponible>0.60</baseImponible>
+<valor>0.09</valor>
+</impuesto>
+</impuestos>
+</detalle>
+</detalles>
+<infoAdicional>
+<campoAdicional nombre="email">josuetipan714@gmail.com</campoAdicional>
+</infoAdicional>
+</factura>

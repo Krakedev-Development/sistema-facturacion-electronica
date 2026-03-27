@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: facturacion-electronica
+    env: node
+    buildCommand: bash scripts/install-java-render.sh && npm install && npm run db:generate && npm run build
+    startCommand: bash scripts/start-with-java.sh
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: DATABASE_URL
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+
